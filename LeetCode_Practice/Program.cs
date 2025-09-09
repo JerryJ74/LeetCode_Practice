@@ -4,7 +4,7 @@ using System.Data;
 using System.Text;
 
 
-Console.WriteLine("");
+Console.WriteLine(IsSubsequence("abc", "ahbgdc"));
 
 
 
@@ -478,4 +478,25 @@ int[] NumberOfLines(int[] widths, string s)
 
 
     return new int[] { nLine, nSum };
+}
+
+
+
+bool IsSubsequence(string s, string t)
+{
+    char cRequired = s[0];
+    int nMatched = 0;
+
+    foreach (char c in t)
+    {
+        if (c == cRequired)
+        {
+            nMatched++;
+            if (s.Length == nMatched)
+                return true;
+            cRequired = s[nMatched];
+        }
+    }
+
+    return false;
 }
