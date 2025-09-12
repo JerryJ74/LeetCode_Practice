@@ -1,10 +1,12 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
+using LeetCode_Practice;
 using System.Data;
 using System.Text;
 
+GoodCode code = new GoodCode();
 
-Console.WriteLine(IsSubsequence("abc", "ahbgdc"));
+Console.WriteLine(code.IsLongPressedName("alex", "aaleex"));
 
 
 
@@ -301,7 +303,6 @@ int FindLength(int[] nums1, int[] nums2)
 
     int result = 0;
 
-    // DP 채우기
     for (int i = 1; i <= n; i++)
     {
         for (int j = 1; j <= m; j++)
@@ -500,3 +501,81 @@ bool IsSubsequence(string s, string t)
 
     return false;
 }
+
+// return common char in list<string> - 1002. Find Common Char - 9/10/2025
+IList<string> CommonChars(string[] words)
+{
+    List<string> list = new List<string>();
+
+    string[] sorted_words = words.OrderByDescending(s => s.Length).ToArray();
+
+    foreach (char c in sorted_words[0])
+    {
+        bool bAllContain = true;
+        for (int i = 0; i < words.Length; i++)
+        {
+            if (!words[i].Contains(c))
+                bAllContain = false;
+            else
+            {
+                words[i] = replaceOnlyFirst(words[i], c);
+            }
+        }
+
+        if (bAllContain)
+            list.Add(c.ToString());
+    }
+
+    return list;
+
+    string replaceOnlyFirst(string s, char a)
+    {
+        int idx = s.IndexOf(a);
+        if (idx >= 0)
+            return s.Substring(0, idx) + s.Substring(idx + 1);
+        else
+            return s;
+    }
+}
+
+
+
+// string swapped_a = swap(a)
+// return swapped_a == goal
+bool BuddyStrings(string s, string goal)
+{
+    if (s.Length != goal.Length)
+        return false;
+
+    // if duplicated letter return true else false;
+    if (s == goal)
+    {
+        HashSet<char> hash = new HashSet<char>();
+        foreach (char c in s)
+        {
+            if (!hash.Add(c))
+                return true;
+        }
+
+        if (hash.Count == s.Length)
+            return false;
+    }
+
+    // collect diff char position to list
+    List<int> diffs = new List<int>();
+    for (int i = 0; i < s.Length; i++)
+    {
+        if (s[i] != goal[i])
+        {
+            diffs.Add(i);
+            if (diffs.Count > 2) // if the diff position bigger that 2 return false;
+                return false;
+        }
+    }
+
+    // if diff count == 2 and two char is same with diff position return true
+    return diffs.Count == 2 &&
+        s[diffs[0]] == goal[diffs[1]] &&
+        s[diffs[1]] == goal[diffs[0]];
+}
+
