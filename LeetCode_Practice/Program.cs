@@ -6,8 +6,8 @@ using System.Text;
 
 GoodCode code = new GoodCode();
 
-Console.WriteLine(code.IsLongPressedName("alex", "aaleex"));
-
+//Console.WriteLine(code.IsLongPressedName("alex", "aaleex"));
+Console.WriteLine(code.ArrayRankTransform([40, 10, 20, 30]));
 
 
 bool IsPalindrome(int x)
