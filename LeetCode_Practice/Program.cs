@@ -7,7 +7,12 @@ using System.Text;
 GoodCode code = new GoodCode();
 
 //Console.WriteLine(code.IsLongPressedName("alex", "aaleex"));
-Console.WriteLine(code.ArrayRankTransform([40, 10, 20, 30]));
+//Console.WriteLine(code.ArrayRankTransform([40, 10, 20, 30]));
+//Console.WriteLine(code.AddDigits(38));
+//Console.WriteLine(code.CountSegments(", , , ,        a, eaefa"));
+//Console.WriteLine(code.FindDisappearedNumbers([4, 3, 2, 7, 8, 2, 3, 1]));
+Console.WriteLine(code.TitleToNumber("ZY"));
+
 
 
 bool IsPalindrome(int x)

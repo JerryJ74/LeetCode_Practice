@@ -199,5 +199,86 @@ public class GoodCode
 
         return nPlanted >= n;
     }
+
+    //9/13/2025 - 258 add digits
+    public int AddDigits(int num)
+    {
+        string result = num.ToString();
+        int min = num;
+        while (result.Length != 1)
+        {
+            int sum = 0;
+            foreach (char c in result.ToString())
+            {
+                sum += int.Parse(c.ToString());
+            }
+
+            result = sum.ToString();
+            min = sum;
+        }
+
+        return min;
+    }
+
+    //9/13/2025 - 414 Third Maximum number
+    public int ThirdMax(int[] nums)
+    {
+
+        int[] arrInts = nums.Distinct().OrderByDescending(x => x).ToArray();
+
+        if (arrInts.Length >= 3)
+            return arrInts[2];
+        else
+            return arrInts[0];
+    }
+
+    //9/13/2025 - 434 number of segments in a string
+    public int CountSegments(string s)
+    {
+        if (s.Trim().Length == 0)
+            return 0;
+
+        string[] arr = s.Trim().Split(' ');
+        string[] arrFiltered = arr.Where(s => s.Length > 0).ToArray();
+        return arrFiltered.Length;
+    }
+
+    //2025/9/13 - 448 Find All Numbers Disappeared in an Array
+    public IList<int> FindDisappearedNumbers(int[] nums)
+    {
+        List<int> list = new List<int>();
+        int[] arrNew = nums.Distinct().OrderBy(n => n).ToArray();
+
+        for (int i = 0; i < nums.Length; i++)
+        {
+            if (!arrNew.Contains(i+1))
+            {
+                list.Add(i + 1);
+            }
+            /*
+            if (arrNew.Length <= i)
+                list.Add(i + 1);
+            else if (i + 1 != arrNew[i])
+                list.Add(i + 1);
+            */
+        }
+
+        return list;
+    }
+
+    //9/13/2025 - 171 excel column
+    public int TitleToNumber(string columnTitle)
+    {
+        int sum = 0;
+        int pow = 1; // 26^0
+        for (int i = columnTitle.Length - 1; i >= 0; i--)
+        {
+            int v = columnTitle[i] - 'A' + 1;
+            sum += v * pow;  
+            pow *= 26;
+        }
+        return sum;
+    }
+
 }
 
