@@ -11,7 +11,14 @@ GoodCode code = new GoodCode();
 //Console.WriteLine(code.AddDigits(38));
 //Console.WriteLine(code.CountSegments(", , , ,        a, eaefa"));
 //Console.WriteLine(code.FindDisappearedNumbers([4, 3, 2, 7, 8, 2, 3, 1]));
-Console.WriteLine(code.TitleToNumber("ZY"));
+//Console.WriteLine(code.TitleToNumber("ZY"));
+
+
+
+//Console.WriteLine(code.sockMerchant(9, new List<int> { 10, 20, 20, 10, 10, 30, 50, 10, 20 }));
+Console.WriteLine(code.countingValleys(8, "UDDDUDUU"));
+
+Console.WriteLine(code.beautifulDays(819945, 946749, 8946432));
 
 
 

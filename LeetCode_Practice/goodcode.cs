@@ -280,5 +280,81 @@ public class GoodCode
         return sum;
     }
 
+    // 9/15/2025 - 283 move zeros
+    public void MoveZeroes(int[] nums)
+    {
+        int write = 0; 
+
+        for (int read = 0; read < nums.Length; read++)
+        {
+            if (nums[read] != 0)
+            {
+                if (write != read)
+                {
+                    nums[write] = nums[read];
+                    nums[read] = 0;
+                }
+                write++;
+            }
+        }
+    }
+
+
+    public int sockMerchant(int n, List<int> ar)
+    {
+        Dictionary<int, int> dict = new Dictionary<int, int>();
+
+        for (int i = 0; i < n; i++)
+        {
+            if (dict.ContainsKey(ar[i]))
+            {
+                dict[ar[i]]++;
+            }
+            else
+            {
+                dict.Add(ar[i], 1);
+            }
+        }
+
+        var v = dict.Where(v => v.Value % 2 == 0);
+
+        return v.Count();
+    }
+
+
+    public  int countingValleys(int steps, string path)
+    {
+        
+        int nDip = 1;
+        for(int i = 0; i < steps; i++)
+        {
+            if (path[i] == 'U')
+                nDip++;
+            else if (path[i] == 'D')
+                nDip--;
+        }
+        
+
+        return nDip;
+    }
+
+    // 9/19/2025 - hackerRank - beautiful days
+    public int beautifulDays(int i, int j, int k)
+    {
+        int nBeautifulDay = 0;
+        for (int s = i; s <= j; s++)
+        {
+            char[] arrRev1 = s.ToString().ToCharArray();
+            Array.Reverse(arrRev1);
+            string sRev = new string(arrRev1);
+            //Console.WriteLine($"S:{s}, rev:{sRev}");
+            int nRev = Convert.ToInt16(sRev);
+            if (Math.Abs(nRev - s) % k == 0)
+                nBeautifulDay++;
+        }
+
+        return nBeautifulDay;
+    }
+
 }
 
